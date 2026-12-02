@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Valencia Project</title>
+<meta name="description" content="Six AIs on two home PCs, mapped live in 3D.">
+<meta property="og:title" content="The Valencia Project">
+<meta property="og:description" content="Six AIs on two home PCs, mapped live in 3D.">
+<meta property="og:image" content="https://i.ytimg.com/vi/-i6_vCSQJj8/maxresdefault.jpg">
+<style>
+:root{--bg:#05070d;--fg:#e6f1ff;--accent:#2ee6c8;--muted:#8a97ad;--card:#0d1320}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at top,#0f1a2e 0%,var(--bg) 60%);color:var(--fg);font:16px/1.5 system-ui,sans-serif;min-height:100vh}
+main{max-width:960px;margin:0 auto;padding:32px 18px 60px}
+h1{font-size:clamp(28px,6vw,52px);letter-spacing:.14em;color:var(--accent);text-align:center;margin:8px 0 4px;text-shadow:0 0 24px #2ee6c855}
+.tag{text-align:center;color:var(--muted);margin:0 0 24px}
+.video{position:relative;padding-top:56.25%;border-radius:14px;overflow:hidden;box-shadow:0 0 40px #2ee6c822}
+.video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.bar{display:flex;justify-content:center;gap:14px;align-items:center;margin:20px 0;flex-wrap:wrap}
+.like{background:var(--card);color:var(--fg);border:1px solid #2ee6c866;border-radius:999px;padding:10px 22px;font-size:18px;cursor:pointer}
+.like.done{background:#2ee6c8;color:#05070d}
+.stat{color:var(--muted)}
+h2{font-size:18px;color:var(--accent);margin:34px 0 12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px}
+.card{background:var(--card);border-radius:12px;padding:14px}
+.card b{display:block;margin-bottom:6px}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+.links a{display:block;font-size:14px}
+footer{text-align:center;color:var(--muted);font-size:13px;margin-top:40px}
+</style>
+</head>
+<body>
+<main>
+<h1>THE VALENCIA PROJECT</h1>
+<p class="tag">Six AIs on two home PCs, mapped live in 3D.</p>
+<div class="video"><iframe src="https://www.youtube-nocookie.com/embed/-i6_vCSQJj8" title="The Valencia Project – Episode 1" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
+<div class="bar">
+  <button class="like" id="like">♥ Like</button>
+  <span class="stat"><span id="likes">–</span> likes · <span id="hits">–</span> visits</span>
+</div>
+
+<h2>Watch the 4-part series</h2>
+<div class="grid">
+<div class="card links"><b>Part 1 of 4</b><a href="https://youtube.com/shorts/28N2qaeKRJk">YouTube</a><a href="https://www.tiktok.com/@cisco.vale/video/7714820152080092447">TikTok</a><a href="https://www.instagram.com/valencianexgen/reel/DgdheXgBJLa/">Instagram</a><a href="https://www.facebook.com/reel/2820468301687891">Facebook</a></div>
+<div class="card links"><b>Part 2 of 4</b><a href="https://youtube.com/shorts/Adux6a6Nm-0">YouTube</a><a href="https://www.tiktok.com/@cisco.vale/video/7714820589747195166">TikTok</a><a href="https://www.instagram.com/valencianexgen/reel/DgdhuOfBQk4/">Instagram</a><a href="https://www.facebook.com/reel/2334467807340851">Facebook</a></div>
+<div class="card links"><b>Part 3 of 4</b><a href="https://youtube.com/shorts/EjcNs-23Okg">YouTube</a><a href="https://www.tiktok.com/@cisco.vale/video/7714821277776629022">TikTok</a><a href="https://www.instagram.com/valencianexgen/reel/Dgdh3o2uWtE/">Instagram</a><a href="https://www.facebook.com/reel/2249354725612107">Facebook</a></div>
+<div class="card links"><b>Part 4 of 4</b><a href="https://youtube.com/shorts/_fkIVz3ndv8">YouTube</a><a href="https://www.tiktok.com/@cisco.vale/video/7714821531804929311">TikTok</a><a href="https://www.instagram.com/valencianexgen/reel/DgdiBc2tEbB/">Instagram</a><a href="https://www.facebook.com/reel/1539836871258716">Facebook</a></div>
+</div>
+
+<h2>Follow</h2>
+<div class="bar">
+<a href="https://www.youtube.com/channel/UC_OFfX_12O0Ia20qGD9M0xw">YouTube</a> ·
+<a href="https://www.tiktok.com/@cisco.vale">TikTok</a> ·
+<a href="https://www.instagram.com/valencianexgen/">Instagram</a> ·
+<a href="https://www.facebook.com/cisco.valencia.94/reels">Facebook</a>
+</div>
+<footer>Made at home with AI · The Valencia Project</footer>
+</main>
+<script>
+const API="https://abacus.jasoncameron.dev", NS="valencia-project-cv";
+const $=id=>document.getElementById(id);
+const get=(p)=>fetch(API+p).then(r=>r.json()).catch(()=>({}));
+(async()=>{
+  const seen=sessionStorage.getItem("v");
+  const h=await get(seen?`/get/${NS}/hits`:`/hit/${NS}/hits`);
+  sessionStorage.setItem("v","1");
+  $("hits").textContent=h.value??"–";
+  const l=await get(`/get/${NS}/likes`);
+  $("likes").textContent=(l.value>0?l.value:0);
+  if(localStorage.getItem("liked")){$("like").classList.add("done");$("like").textContent="♥ Liked";}
+})();
+$("like").onclick=async()=>{
+  if(localStorage.getItem("liked"))return;
+  localStorage.setItem("liked","1");
+  $("like").classList.add("done");$("like").textContent="♥ Liked";
+  const r=await get(`/hit/${NS}/likes`);
+  if(r.value!=null)$("likes").textContent=r.value;
+};
+</script>
+</body>
+</html>
