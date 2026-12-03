@@ -2,6 +2,8 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-orcelrBo+e2KZETtWIAFELvnuGL9//LASKxTKA4isms='; style-src 'self' 'unsafe-inline'; connect-src https://abacus.jasoncameron.dev; frame-src https://www.youtube-nocookie.com; img-src 'self' https://i.ytimg.com data:; base-uri 'none'; form-action 'none'; object-src 'none'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>The Valencia Project</title>
 <meta name="description" content="Real, not CGI: six AIs on two home PCs, mapped live in 3D.">
@@ -50,7 +52,7 @@ dialog::backdrop{background:#000b}
 <h1>THE VALENCIA PROJECT</h1>
 <p class="tag">Six AIs on two home PCs, mapped live in 3D.</p>
 <p class="real"><b>This is real, not CGI or a mock-up.</b> The Valencia Project is a working AI team running on two home PCs. The Synapse Map is a live 3D view of that system: each dot is a real part, each spark a real handoff between AIs. The numbers are actual readings – 217 parts, 28 ms ping, 750 Mbps download. Claude, Gemini, Groq, Ollama (running locally), OpenRouter and NVIDIA work together as one team. The narration is an AI voice.</p>
-<div class="video"><iframe src="https://www.youtube-nocookie.com/embed/H8MSmV2dZWQ" title="The Valencia Project – Episode 1" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
+<div class="video"><iframe src="https://www.youtube-nocookie.com/embed/H8MSmV2dZWQ" title="The Valencia Project – Episode 1" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
 <div class="bar">
   <button class="like" id="like">♥ Like</button>
   <button class="info-btn" id="infoBtn">ⓘ How it works</button>
