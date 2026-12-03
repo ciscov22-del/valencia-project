@@ -30,6 +30,19 @@ a:hover{text-decoration:underline}
 .links a{display:block;font-size:14px}
 footer{text-align:center;color:var(--muted);font-size:13px;margin-top:40px}
 .real{max-width:760px;margin:10px auto 18px;line-height:1.5;opacity:.9}
+.info-btn{background:transparent;color:var(--accent);border:1px solid #2ee6c866;border-radius:999px;padding:10px 20px;font-size:16px;cursor:pointer}
+.info-btn:hover{background:#2ee6c81a}
+dialog{max-width:760px;width:calc(100% - 28px);max-height:86vh;background:var(--card);color:var(--fg);border:1px solid #2ee6c855;border-radius:16px;padding:0;box-shadow:0 0 60px #2ee6c833}
+dialog::backdrop{background:#000b}
+.dlg{padding:22px 24px 26px;overflow:auto;max-height:86vh}
+.dlg h2{margin:22px 0 8px}
+.dlg h2:first-of-type{margin-top:4px}
+.dlg p,.dlg li{color:#cfdcef}
+.dlg ul,.dlg ol{padding-left:22px;margin:6px 0}
+.dlg li{margin:4px 0}
+.dlg b{color:var(--fg)}
+.close{position:sticky;top:0;float:right;background:var(--bg);color:var(--fg);border:1px solid #2ee6c866;border-radius:999px;width:36px;height:36px;font-size:18px;cursor:pointer}
+.flow{font-family:ui-monospace,monospace;font-size:13px;background:#05070d;border-radius:10px;padding:12px;overflow:auto;color:var(--accent);white-space:pre}
 </style>
 </head>
 <body>
@@ -40,6 +53,7 @@ footer{text-align:center;color:var(--muted);font-size:13px;margin-top:40px}
 <div class="video"><iframe src="https://www.youtube-nocookie.com/embed/H8MSmV2dZWQ" title="The Valencia Project – Episode 1" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
 <div class="bar">
   <button class="like" id="like">♥ Like</button>
+  <button class="info-btn" id="infoBtn">ⓘ How it works</button>
   <span class="stat"><span id="likes">–</span> likes · <span id="hits">–</span> visits</span>
 </div>
 
@@ -58,6 +72,55 @@ footer{text-align:center;color:var(--muted);font-size:13px;margin-top:40px}
 <a href="https://www.instagram.com/valencianexgen/">Instagram</a> ·
 <a href="https://www.facebook.com/cisco.valencia.94/reels">Facebook</a>
 </div>
+<dialog id="info" aria-labelledby="infoTitle">
+<div class="dlg">
+<button class="close" id="infoClose" aria-label="Close">✕</button>
+<h2 id="infoTitle">What it is</h2>
+<p>The Synapse Map is a live 3D picture of several AIs working together as one team. Each dot is a real part of the system: an AI model, the router that hands out work, a local service, a system monitor, or one of the PCs. When a question moves through the team, you watch it happen. Sparks travel between dots, failed calls flash red, and paths that get used often grow thicker, the way connections in a brain strengthen with use. The teal globe is the internet. The side panels show live health readings from both PCs and the home connection.</p>
+
+<h2>How it was made</h2>
+<p>It was built at home on two HP ENVY all-in-one PCs joined by a single Thunderbolt cable. A small Python service on the main PC records every real AI call as it happens. It also reads CPU, GPU, memory and temperature sensors on both machines, runs regular internet speed and ping tests, and streams all of it to a 3D (WebGL) page in the browser. The film was screen-recorded straight from that live page. The narration is a voice model running on the PC (Kokoro), and the music is original and computer-generated. No video editing suite or stock footage was used.</p>
+
+<h2>The working parts: who talks to whom</h2>
+<ul>
+<li><b>Claude Code (“Iron Man”)</b>: the lead. It's the only member that edits files or runs commands. It asks the others for input, and they can only read and advise.</li>
+<li><b>Gemini (“Vision”)</b>: web search and fact-checking. It's the only member that can look things up live.</li>
+<li><b>Groq (“Quicksilver”)</b>: very fast bulk work: drafts, summaries and many small tasks.</li>
+<li><b>NVIDIA (“Hawkeye”)</b>: judgment calls, finding flaws in a plan, and breaking ties.</li>
+<li><b>OpenRouter (“Falcon”)</b>: a large backup model for second opinions and code review.</li>
+<li><b>Ollama (“Quantum”)</b>: runs on the home PC itself. It's free, always available, and private material never leaves the house.</li>
+</ul>
+<p>A central router decides who gets each question. The rule is <b>the cheapest member that can do the job well goes first</b>. Free before paid, small before large. Anything private stays on the local machine, and only non-sensitive questions with names removed go out to the cloud services.</p>
+
+<h2>A real example, step by step</h2>
+<p>The owner asks: <i>“Is this new graphics driver safe to install?”</i></p>
+<ol>
+<li>Iron Man reads the driver version installed on the PC. The machine itself is the most reliable source.</li>
+<li>The router sends a fact-check to Vision, which searches release notes, known problems and user reports.</li>
+<li>Hawkeye reviews the install-and-rollback plan and looks for weak spots.</li>
+<li>Iron Man combines the answers, makes the call, and installs the driver only if everything checks out.</li>
+</ol>
+<div class="flow">Owner ─▶ Iron Man ─▶ PC (local check)
+              │
+              ├─▶ 🌐 ─▶ Vision   (web facts)  ─┐
+              ├─▶ 🌐 ─▶ Hawkeye  (plan review) ─┤
+              ◀────────── answers return ◀─────┘
+              ▼
+          decision ─▶ action</div>
+<p>On the map, one spark leaves the PC, crosses the teal globe to Vision and comes back. Then it jumps to Hawkeye and returns to Iron Man. Every handoff in that conversation is visible. If a call fails, it bursts red. Paths that get used again and again thicken over time.</p>
+
+<h2>How to read the map</h2>
+<ul>
+<li><b>Dots (217)</b>: real parts: AI models, the router, monitors, both PCs, network links.</li>
+<li><b>Lines</b>: connections. Thicker lines get used more.</li>
+<li><b>Sparks</b>: requests in flight. A red burst means a failed call.</li>
+<li><b>Ring colour</b>: green = free service, amber = paid plan.</li>
+<li><b>Teal globe</b>: the internet. Strands pulse when a cloud AI is called.</li>
+<li><b>Side panels</b>: live internet speed and ping, plus CPU, GPU, memory and temperatures for both PCs.</li>
+</ul>
+<p style="color:var(--muted);font-size:14px;margin-top:20px">Nothing in the film is staged. Every spark is a real AI call, and every number is a real reading.</p>
+</div>
+</dialog>
 <footer>Made at home with AI · The Valencia Project</footer>
 </main>
 <script>
@@ -73,6 +136,11 @@ const get=(p)=>fetch(API+p).then(r=>r.json()).catch(()=>({}));
   $("likes").textContent=(l.value>0?l.value:0);
   if(localStorage.getItem("liked")){$("like").classList.add("done");$("like").textContent="♥ Liked";}
 })();
+const dlg=$("info");
+$("infoBtn").onclick=()=>dlg.showModal();
+$("infoClose").onclick=()=>dlg.close();
+dlg.addEventListener("click",e=>{if(e.target===dlg)dlg.close();});
+if(location.hash==="#how")dlg.showModal();
 $("like").onclick=async()=>{
   if(localStorage.getItem("liked"))return;
   localStorage.setItem("liked","1");
